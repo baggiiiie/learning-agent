@@ -25,18 +25,6 @@ func loadAPIKey() string {
 	return apiKey
 }
 
-func NewAgent(client *genai.Client, getUserMessage func() (string, bool)) *Agent {
-	return &Agent{
-		client:         client,
-		getUserMessage: getUserMessage,
-	}
-}
-
-type Agent struct {
-	client         *genai.Client
-	getUserMessage func() (string, bool)
-}
-
 func main() {
 	apiKey := loadAPIKey()
 	ctx := context.Background()
