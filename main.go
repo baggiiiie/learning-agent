@@ -49,18 +49,8 @@ func main() {
 	}
 
 	agent := NewAgent(client, getUserMessage)
-	message, ok := getUserMessage()
-	if !ok {
-		fmt.Println("No input provided.")
+	if err = agent.Run(ctx, client); err != nil {
+		fmt.Printf("err: %s", err)
+		os.Exit(1)
 	}
-
-	res, err := agent.client.Models.GenerateContent(
-		ctx,
-		"gemini-2.0-flash",
-		genai.Text(message),
-		nil)
-	if err != nil {
-		fmt.Printf("Error: %s\n", err.Error())
-	}
-	fmt.Println(res.Text())
 }
