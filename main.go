@@ -48,7 +48,8 @@ func main() {
 		return scanner.Text(), true
 	}
 
-	agent := NewAgent(client, getUserMessage)
+	tools := defineTools()
+	agent := NewAgent(client, getUserMessage, tools)
 	if err = agent.Run(ctx, client); err != nil {
 		fmt.Printf("err: %s", err)
 		os.Exit(1)
